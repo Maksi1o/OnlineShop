@@ -29,7 +29,7 @@ public final class Smartphone extends Product {
         this.allowedColors = Set.copyOf(Validation.requireNotEmpty(allowedColors, "Allowed colors"));
         this.allowedBatteries = Set.copyOf(Validation.requireNotEmpty(allowedBatteries, "Allowed batteries"));
         this.allowedAccessories =
-                Set.copyOf(Validation.requireNoNullElements(allowedAccessories, "Allowed accessories"));
+            Set.copyOf(Validation.requireNoNullElements(allowedAccessories, "Allowed accessories"));
     }
 
     @Override
@@ -40,18 +40,18 @@ public final class Smartphone extends Product {
     @Override
     public Map<String, List<String>> getAllowedOptions() {
         return Map.of(
-                COLOR_OPTION, sortedNames(allowedColors),
-                BATTERY_OPTION, sortedNames(allowedBatteries),
-                ACCESSORY_OPTION, sortedNames(allowedAccessories));
+            COLOR_OPTION, sortedNames(allowedColors),
+            BATTERY_OPTION, sortedNames(allowedBatteries),
+            ACCESSORY_OPTION, sortedNames(allowedAccessories));
     }
 
     @Override
     public void validateConfiguration(ProductConfiguration configuration) {
         SmartphoneConfiguration smartphoneConfiguration =
-                requireConfigurationType(configuration, SmartphoneConfiguration.class);
+            requireConfigurationType(configuration, SmartphoneConfiguration.class);
         requireAllowed(allowedColors, smartphoneConfiguration.color(), COLOR_OPTION);
         requireAllowed(allowedBatteries, smartphoneConfiguration.battery(), BATTERY_OPTION);
         smartphoneConfiguration.accessories()
-                .forEach(accessory -> requireAllowed(allowedAccessories, accessory, ACCESSORY_OPTION));
+            .forEach(accessory -> requireAllowed(allowedAccessories, accessory, ACCESSORY_OPTION));
     }
 }

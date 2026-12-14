@@ -11,6 +11,6 @@ public class InvalidConfigurationException extends ShopException {
 
     public static InvalidConfigurationException notAllowed(String optionName, Object value, String productName) {
         return new InvalidConfigurationException(
-                optionName + " " + value + " is not available for product " + productName + ".");
+            optionName + " " + value + " is not available for product " + productName + ".");
     }
 }

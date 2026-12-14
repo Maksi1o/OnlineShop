@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.util.Set;
 
 public record SmartphoneConfiguration(Color color, Battery battery, Set<Accessory> accessories)
-        implements ProductConfiguration {
+    implements ProductConfiguration {
     public SmartphoneConfiguration {
         Validation.requireNonNullValue(color, "Color");
         Validation.requireNonNullValue(battery, "Battery");
@@ -19,7 +19,7 @@ public record SmartphoneConfiguration(Color color, Battery battery, Set<Accessor
     @Override
     public BigDecimal surcharge() {
         return accessories.stream()
-                .map(Accessory::getPrice)
-                .reduce(battery.getSurcharge(), BigDecimal::add);
+            .map(Accessory::getPrice)
+            .reduce(battery.getSurcharge(), BigDecimal::add);
     }
 }
