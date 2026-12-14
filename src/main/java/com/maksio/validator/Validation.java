@@ -5,8 +5,8 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.Objects;
-import java.util.Set;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Validation {
@@ -62,7 +62,7 @@ public final class Validation {
         return value;
     }
 
-    public static <T> Set<T> requireNoNullElements(Set<T> value, String fieldName) {
+    public static <C extends Collection<?>> C requireNoNullElements(C value, String fieldName) {
         requireNonNullValue(value, fieldName);
         if (value.stream().anyMatch(Objects::isNull)) {
             throw new ValidationException(fieldName, "cannot contain null");
@@ -70,7 +70,7 @@ public final class Validation {
         return value;
     }
 
-    public static <T> Set<T> requireNotEmpty(Set<T> value, String fieldName) {
+    public static <C extends Collection<?>> C requireNotEmpty(C value, String fieldName) {
         requireNoNullElements(value, fieldName);
         if (value.isEmpty()) {
             throw new ValidationException(fieldName, "cannot be empty");
