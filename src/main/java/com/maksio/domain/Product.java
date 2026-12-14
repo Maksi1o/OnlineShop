@@ -50,6 +50,11 @@ public abstract sealed class Product permits Computer, Smartphone, Electronics {
         }
     }
 
+    public void decreaseStock(int quantity) {
+        requireInStock(quantity);
+        availableQuantity -= quantity;
+    }
+
     protected <T extends ProductConfiguration> T requireConfigurationType(ProductConfiguration configuration,
                                                                           Class<T> configurationType) {
         if (!configurationType.isInstance(configuration)) {
