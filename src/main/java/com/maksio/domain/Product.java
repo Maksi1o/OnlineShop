@@ -66,8 +66,8 @@ public abstract sealed class Product permits Computer, Smartphone, Electronics {
 
     protected static <E extends Enum<E>> List<String> sortedNames(Set<E> options) {
         return options.stream()
-                .sorted()
-                .map(Enum::name)
-                .toList();
+            .sorted()
+            .map(Enum::name)
+            .toList();
     }
 }

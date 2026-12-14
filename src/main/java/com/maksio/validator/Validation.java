@@ -48,6 +48,13 @@ public final class Validation {
         return value;
     }
 
+    public static int requireIndex(int index, int size, String fieldName) {
+        if (index < 0 || index >= size) {
+            throw new ValidationException(fieldName, "is out of range");
+        }
+        return index;
+    }
+
     public static <T> T requireNonNullValue(T value, String fieldName) {
         if (value == null) {
             throw new ValidationException(fieldName, "cannot be null");

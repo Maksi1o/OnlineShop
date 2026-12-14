@@ -39,7 +39,7 @@ public final class Computer extends Product {
     @Override
     public void validateConfiguration(ProductConfiguration configuration) {
         ComputerConfiguration computerConfiguration =
-                requireConfigurationType(configuration, ComputerConfiguration.class);
+            requireConfigurationType(configuration, ComputerConfiguration.class);
         requireAllowed(allowedRams, computerConfiguration.ram(), RAM_OPTION);
         requireAllowed(allowedCpus, computerConfiguration.cpu(), CPU_OPTION);
     }
