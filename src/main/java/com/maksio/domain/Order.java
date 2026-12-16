@@ -1,5 +1,6 @@
 package com.maksio.domain;
 
+import com.maksio.exception.OrderProcessingException;
 import com.maksio.validator.Validation;
 import lombok.Getter;
 
@@ -40,7 +41,7 @@ public class Order {
 
     public void markProcessed() {
         if (this.status == OrderStatus.PROCESSED) {
-            throw new IllegalStateException("Order already processed.");
+            throw new OrderProcessingException(id, "is already processed");
         }
         this.status = OrderStatus.PROCESSED;
     }

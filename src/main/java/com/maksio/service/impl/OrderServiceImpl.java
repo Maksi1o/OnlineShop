@@ -8,9 +8,9 @@ import com.maksio.domain.OrderItem;
 import com.maksio.domain.Product;
 import com.maksio.dto.OrderDto;
 import com.maksio.exception.CustomerNotFoundException;
+import com.maksio.exception.EmptyCartException;
 import com.maksio.exception.OrderNotFoundException;
 import com.maksio.exception.ProductNotFoundException;
-import com.maksio.exception.ValidationException;
 import com.maksio.mapper.OrderMapper;
 import com.maksio.repository.CartRepository;
 import com.maksio.repository.CustomerRepository;
@@ -40,12 +40,10 @@ public class OrderServiceImpl implements OrderService {
         Cart cart = requireNotEmptyCart(customerId);
         Map<Product, Integer> quantitiesByProduct = countQuantitiesByProduct(cart);
         quantitiesByProduct.forEach(Product::requireInStock);
-
         List<OrderItem> orderItems = cart.getItems().stream()
             .map(OrderItem::from)
             .toList();
         Order order = orderRepository.save(new Order(customer, orderItems, LocalDateTime.now(clock)));
-
         quantitiesByProduct.forEach(Product::decreaseStock);
         cart.clear();
         cartRepository.save(cart);
@@ -69,7 +67,7 @@ public class OrderServiceImpl implements OrderService {
     private Cart requireNotEmptyCart(Long customerId) {
         return cartRepository.findByCustomerId(customerId)
             .filter(cart -> !cart.isEmpty())
-            .orElseThrow(() -> new ValidationException("Cart", "cannot be empty"));
+            .orElseThrow(EmptyCartException::new);
     }
 
     private Map<Product, Integer> countQuantitiesByProduct(Cart cart) {

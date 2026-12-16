@@ -26,7 +26,7 @@ public class OrderProcessorImpl implements OrderProcessor {
 
     @Override
     public String processOrder(Long orderId) {
-        Validation.requireNonNullValue(orderId, "Order Id");
+        Validation.requireNonNullValue(orderId, "Order id");
         Order order = orderRepository.findById(orderId)
             .orElseThrow(() -> new OrderNotFoundException(orderId));
         order.markProcessed();
@@ -37,9 +37,7 @@ public class OrderProcessorImpl implements OrderProcessor {
         StringBuilder invoice = new StringBuilder();
         invoice.append(INVOICE_LABEL).append(INVOICE_NUMBER_PREFIX).append(order.getCreatedAt().getYear())
             .append("/").append(order.getId()).append(LINE_BREAK);
-
         invoice.append(DATE_LABEL).append(order.getCreatedAt().format(DATE_FORMAT)).append(LINE_BREAK);
-
         Customer customer = order.getCustomer();
         invoice.append(CUSTOMER_LABEL).append(customer.name()).append(" | ")
             .append(customer.email()).append(LINE_BREAK);
