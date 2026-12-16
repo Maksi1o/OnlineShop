@@ -7,6 +7,7 @@ import com.maksio.dto.OrderDto;
 import com.maksio.dto.ProductDto;
 import com.maksio.dto.UpdateProductRequest;
 import com.maksio.service.CartService;
+import com.maksio.service.OrderProcessor;
 import com.maksio.service.OrderService;
 import com.maksio.service.ProductService;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +19,7 @@ public class ShopFacade {
     private final ProductService productService;
     private final CartService cartService;
     private final OrderService orderService;
+    private final OrderProcessor orderProcessor;
 
     public ProductDto addProduct(CreateProductRequest request) {
         return productService.addProduct(request);
@@ -57,5 +59,9 @@ public class ShopFacade {
 
     public OrderDto getOrder(Long orderId) {
         return orderService.getOrderById(orderId);
+    }
+
+    public String processOrder(Long orderId) {
+        return orderProcessor.processOrder(orderId);
     }
 }
