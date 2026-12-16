@@ -16,6 +16,7 @@ public class Order {
     private final BigDecimal totalPrice;
     private final LocalDateTime createdAt;
     private Long id;
+    private OrderStatus status = OrderStatus.NEW;
 
     public Order(Customer customer, List<OrderItem> items, LocalDateTime createdAt) {
         this.customer = Validation.requireNonNullValue(customer, "Customer");
@@ -35,5 +36,12 @@ public class Order {
         return items.stream()
             .map(OrderItem::totalPrice)
             .reduce(ZERO_TOTAL, BigDecimal::add);
+    }
+
+    public void markProcessed() {
+        if (this.status == OrderStatus.PROCESSED) {
+            throw new IllegalStateException("Order already processed.");
+        }
+        this.status = OrderStatus.PROCESSED;
     }
 }
