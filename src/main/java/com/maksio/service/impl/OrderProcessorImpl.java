@@ -41,14 +41,12 @@ public class OrderProcessorImpl implements OrderProcessor {
         Customer customer = order.getCustomer();
         invoice.append(CUSTOMER_LABEL).append(customer.name()).append(" | ")
             .append(customer.email()).append(LINE_BREAK);
-
         int counter = 1;
         for (OrderItem item : order.getItems()) {
             invoice.append(counter).append(". ").append(item.productName()).append(" x")
                 .append(item.quantity()).append(" = ").append(item.totalPrice()).append(LINE_BREAK);
             counter++;
         }
-
         invoice.append(TOTAL_LABEL).append(order.getTotalPrice());
         return invoice.toString();
     }
