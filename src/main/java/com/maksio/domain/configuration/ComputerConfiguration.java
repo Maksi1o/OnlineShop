@@ -16,4 +16,9 @@ public record ComputerConfiguration(Ram ram, Cpu cpu) implements ProductConfigur
     public BigDecimal surcharge() {
         return ram.getSurcharge().add(cpu.getSurcharge());
     }
+
+    @Override
+    public String describe() {
+        return ram + " / " + cpu;
+    }
 }

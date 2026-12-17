@@ -22,4 +22,9 @@ public record SmartphoneConfiguration(Color color, Battery battery, Set<Accessor
             .map(Accessory::getPrice)
             .reduce(battery.getSurcharge(), BigDecimal::add);
     }
+
+    @Override
+    public String describe() {
+        return color + " / " + battery + " / " + accessories;
+    }
 }
