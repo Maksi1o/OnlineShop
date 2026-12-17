@@ -3,10 +3,12 @@ package com.maksio.facade;
 import com.maksio.dto.AddToCartRequest;
 import com.maksio.dto.CartDto;
 import com.maksio.dto.CreateProductRequest;
+import com.maksio.dto.CustomerDto;
 import com.maksio.dto.OrderDto;
 import com.maksio.dto.ProductDto;
 import com.maksio.dto.UpdateProductRequest;
 import com.maksio.service.CartService;
+import com.maksio.service.CustomerService;
 import com.maksio.service.OrderProcessor;
 import com.maksio.service.OrderService;
 import com.maksio.service.ProductService;
@@ -20,6 +22,7 @@ public class ShopFacade {
     private final CartService cartService;
     private final OrderService orderService;
     private final OrderProcessor orderProcessor;
+    private final CustomerService customerService;
 
     public ProductDto addProduct(CreateProductRequest request) {
         return productService.addProduct(request);
@@ -63,5 +66,9 @@ public class ShopFacade {
 
     public String processOrder(Long orderId) {
         return orderProcessor.processOrder(orderId);
+    }
+
+    public List<CustomerDto> getAllCustomers() {
+        return customerService.getAllCustomers();
     }
 }
