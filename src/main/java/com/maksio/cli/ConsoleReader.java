@@ -28,4 +28,9 @@ public class ConsoleReader {
             System.out.println("Number out of range.");
         }
     }
+
+    public String readLine(String prompt) {
+        System.out.print(prompt);
+        return scanner.nextLine();
+    }
 }

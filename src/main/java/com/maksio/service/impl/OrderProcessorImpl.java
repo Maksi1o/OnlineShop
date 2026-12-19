@@ -17,11 +17,13 @@ import java.util.stream.IntStream;
 public class OrderProcessorImpl implements OrderProcessor {
     private static final DateTimeFormatter DATE_FORMAT =
         DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    private static final String SUBTOTAL_LABEL = "Subtotal: ";
+    private static final String DISCOUNT_LABEL = "Discount: ";
     private static final String INVOICE_LABEL = "INVOICE ";
-    private static final String INVOICE_NUMBER_PREFIX = "FV/";
     private static final String DATE_LABEL = "Date: ";
     private static final String CUSTOMER_LABEL = "Customer: ";
     private static final String TOTAL_LABEL = "TOTAL: ";
+    private static final String INVOICE_NUMBER_PREFIX = "FV/";
     private static final String LINE_BREAK = "\n";
 
     private final OrderRepository orderRepository;
@@ -40,6 +42,7 @@ public class OrderProcessorImpl implements OrderProcessor {
         appendHeader(invoice, order);
         appendCustomer(invoice, order);
         appendItems(invoice, order);
+        appendDiscount(invoice, order);
         appendTotal(invoice, order);
         return invoice.toString();
     }
@@ -65,6 +68,13 @@ public class OrderProcessorImpl implements OrderProcessor {
 
     private void appendTotal(StringBuilder invoice, Order order) {
         invoice.append(TOTAL_LABEL).append(order.getTotalPrice());
+    }
+
+    private void appendDiscount(StringBuilder invoice, Order order) {
+        invoice.append(SUBTOTAL_LABEL).append(order.getSubtotalPrice()).append(LINE_BREAK);
+        invoice.append(DISCOUNT_LABEL).append(order.getDiscountCode())
+            .append(" (-").append(order.getDiscountCode().getPercent()).append("%)")
+            .append(LINE_BREAK);
     }
 
     private String describeItem(OrderItem item) {

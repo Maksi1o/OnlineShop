@@ -1,5 +1,6 @@
 package com.maksio.cli;
 
+import com.maksio.domain.DiscountCode;
 import com.maksio.domain.configuration.ComputerConfiguration;
 import com.maksio.domain.configuration.ProductConfiguration;
 import com.maksio.domain.configuration.SmartphoneConfiguration;
@@ -155,7 +156,8 @@ public class ShopCli {
     }
 
     private void placeOrder(Long customerId) {
-        OrderDto order = shopFacade.placeOrder(customerId);
+        String code = consoleReader.readLine("Discount code (Enter = none): ");
+        OrderDto order = shopFacade.placeOrder(customerId, DiscountCode.fromCode(code));
         Long id = order.id();
         System.out.println(shopFacade.processOrder(id));
     }
