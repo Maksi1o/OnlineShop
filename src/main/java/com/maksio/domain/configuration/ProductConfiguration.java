@@ -6,5 +6,6 @@ public sealed interface ProductConfiguration permits ComputerConfiguration, Smar
     ProductConfiguration NONE = new NoConfiguration();
 
     BigDecimal surcharge();
+
     String describe();
 }

@@ -1,5 +1,6 @@
 package com.maksio.facade;
 
+import com.maksio.domain.DiscountCode;
 import com.maksio.dto.AddToCartRequest;
 import com.maksio.dto.CartDto;
 import com.maksio.dto.CreateProductRequest;
@@ -56,8 +57,8 @@ public class ShopFacade {
         return cartService.getCart(customerId);
     }
 
-    public OrderDto placeOrder(Long customerId) {
-        return orderService.placeOrder(customerId);
+    public OrderDto placeOrder(Long customerId, DiscountCode discountCode) {
+        return orderService.placeOrder(customerId, discountCode);
     }
 
     public OrderDto getOrder(Long orderId) {

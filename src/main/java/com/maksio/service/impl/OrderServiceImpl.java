@@ -3,6 +3,7 @@ package com.maksio.service.impl;
 import com.maksio.domain.Cart;
 import com.maksio.domain.CartItem;
 import com.maksio.domain.Customer;
+import com.maksio.domain.DiscountCode;
 import com.maksio.domain.Order;
 import com.maksio.domain.OrderItem;
 import com.maksio.domain.Product;
@@ -35,7 +36,7 @@ public class OrderServiceImpl implements OrderService {
     private final Clock clock;
 
     @Override
-    public OrderDto placeOrder(Long customerId) {
+    public OrderDto placeOrder(Long customerId, DiscountCode discountCode) {
         Customer customer = requireCustomer(customerId);
         Cart cart = requireNotEmptyCart(customerId);
         Map<Product, Integer> quantitiesByProduct = countQuantitiesByProduct(cart);
@@ -43,7 +44,7 @@ public class OrderServiceImpl implements OrderService {
         List<OrderItem> orderItems = cart.getItems().stream()
             .map(OrderItem::from)
             .toList();
-        Order order = orderRepository.save(new Order(customer, orderItems, LocalDateTime.now(clock)));
+        Order order = orderRepository.save(new Order(customer, orderItems, LocalDateTime.now(clock), discountCode));
         quantitiesByProduct.forEach(Product::decreaseStock);
         cart.clear();
         cartRepository.save(cart);
