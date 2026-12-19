@@ -3,6 +3,7 @@ package com.maksio.repository;
 import com.maksio.domain.Product;
 import com.maksio.domain.ProductType;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
@@ -16,9 +17,8 @@ public class InMemoryProductRepository implements ProductRepository {
     private long idCounter = 1L;
 
     public InMemoryProductRepository() {
-        for (ProductType type : ProductType.values()) {
-            tables.put(type, new TreeMap<>());
-        }
+        Arrays.stream(ProductType.values())
+            .forEach(type -> tables.put(type, new TreeMap<>()));
     }
 
     @Override

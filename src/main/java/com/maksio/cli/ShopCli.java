@@ -18,9 +18,10 @@ import com.maksio.exception.ShopException;
 import com.maksio.facade.ShopFacade;
 import lombok.RequiredArgsConstructor;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 @RequiredArgsConstructor
 public class ShopCli {
@@ -60,9 +61,9 @@ public class ShopCli {
 
     private Long chooseCustomer() {
         List<CustomerDto> customers = shopFacade.getAllCustomers();
-        for (CustomerDto customer : customers) {
-            System.out.println(customer.id() + ". " + customer.name());
-        }
+        customers.stream()
+            .map(customer -> customer.id() + ". " + customer.name())
+            .forEach(System.out::println);
         return Long.valueOf(consoleReader.readIntRange("Who are you? ", 1, customers.size()));
     }
 
@@ -85,22 +86,17 @@ public class ShopCli {
     }
 
     private void showAllProducts() {
-        List<ProductDto> products = shopFacade.getAllProducts();
-        for (ProductDto product : products) {
-            System.out.println(product.id() + ". " + product.name() + ", price: "
-                + product.price() + ", available: " + product.availableQuantity());
-        }
+        shopFacade.getAllProducts().stream()
+            .map(product -> product.id() + ". " + product.name() + ", price: "
+                + product.price() + ", available: " + product.availableQuantity())
+            .forEach(System.out::println);
     }
 
     private void showCart(Long customerId) {
         CartDto cart = shopFacade.getCart(customerId);
-        int counter = 1;
-        for (CartItemDto item : cart.items()) {
-            System.out.println(counter + ". " + item.productName() + ", configuration: "
-                + item.configuration().describe() + ", quantity: " + item.quantity() + ", price: " + item.unitPrice()
-                + ", total price: " + item.totalPrice());
-            counter++;
-        }
+        IntStream.rangeClosed(1, cart.items().size())
+            .mapToObj(number -> number + ". " + describeItem(cart.items().get(number - 1)))
+            .forEach(System.out::println);
         System.out.println("Total: " + cart.totalPrice());
     }
 
@@ -143,23 +139,18 @@ public class ShopCli {
     }
 
     private Set<Accessory> chooseAccessories(List<String> accessories) {
-        Set<Accessory> accessorySet = new HashSet<>();
-        for (String accessory : accessories) {
-            int answer = consoleReader.readIntRange("Choose " + accessory + "? (1 = yes, 0 = no): ", NO, YES);
-            if (answer == YES) {
-                accessorySet.add(Accessory.valueOf(accessory));
-            }
-        }
-        return accessorySet;
+        return accessories.stream()
+            .filter(accessory -> consoleReader.readIntRange(
+                "Choose " + accessory + "? (1 = yes, 0 = no): ", NO, YES) == YES)
+            .map(Accessory::valueOf)
+            .collect(Collectors.toSet());
     }
 
     private String chooseOption(String optionName, List<String> options) {
         System.out.println(optionName + ": ");
-        int counter = 1;
-        for (String option : options) {
-            System.out.println(counter + ". " + option);
-            counter++;
-        }
+        IntStream.rangeClosed(1, options.size())
+            .mapToObj(number -> number + ". " + options.get(number - 1))
+            .forEach(System.out::println);
         return options.get(consoleReader.readIntRange("Choose a number: ", 1, options.size()) - 1);
     }
 
@@ -167,6 +158,13 @@ public class ShopCli {
         OrderDto order = shopFacade.placeOrder(customerId);
         Long id = order.id();
         System.out.println(shopFacade.processOrder(id));
+    }
+
+    private String describeItem(CartItemDto cartItem) {
+        return cartItem.productName() + ", configuration: "
+            + cartItem.configuration().describe() + ", quantity: " + cartItem.quantity()
+            + ", price: " + cartItem.unitPrice()
+            + ", total price: " + cartItem.totalPrice();
     }
 }
 
