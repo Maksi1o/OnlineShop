@@ -11,6 +11,10 @@ import lombok.RequiredArgsConstructor;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.stream.IntStream;
 
 @RequiredArgsConstructor
@@ -25,6 +29,7 @@ public class OrderProcessorImpl implements OrderProcessor {
     private static final String TOTAL_LABEL = "TOTAL: ";
     private static final String INVOICE_NUMBER_PREFIX = "FV/";
     private static final String LINE_BREAK = "\n";
+    private static final int THREAD_COUNT = 4;
 
     private final OrderRepository orderRepository;
 
@@ -35,6 +40,36 @@ public class OrderProcessorImpl implements OrderProcessor {
             .orElseThrow(() -> new OrderNotFoundException(orderId));
         order.markProcessed();
         return buildInvoice(order);
+    }
+
+    @Override
+    public List<String> processOrders(List<Long> orderIds) {
+        ExecutorService executor = Executors.newFixedThreadPool(THREAD_COUNT);
+        try {
+            List<Future<String>> futures = orderIds.stream()
+                .map(orderId -> executor.submit(() -> processOrder(orderId)))
+                .toList();
+            return futures.stream()
+                .map(this::getInvoice)
+                .toList();
+        } finally {
+            executor.shutdown();
+        }
+
+    }
+
+    private String getInvoice(Future<String> future) {
+        try {
+            return future.get();
+        } catch (ExecutionException e) {
+            if (e.getCause() instanceof RuntimeException cause) {
+                throw cause;
+            }
+            throw new IllegalStateException(e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(e);
+        }
     }
 
     private String buildInvoice(Order order) {
