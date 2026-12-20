@@ -3,6 +3,7 @@ package com.maksio.domain;
 import com.maksio.domain.configuration.ProductConfiguration;
 import com.maksio.exception.InsufficientStockException;
 import com.maksio.exception.InvalidConfigurationException;
+import com.maksio.exception.ValidationException;
 import com.maksio.validator.Validation;
 import lombok.Getter;
 
@@ -11,6 +12,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Product sold in shop: computer, smartphone or other electronics.
+ * Knows which configuration options customer can choose and guards its stock.
+ */
 @Getter
 public abstract sealed class Product permits Computer, Smartphone, Electronics {
     private final String name;
@@ -41,8 +46,21 @@ public abstract sealed class Product permits Computer, Smartphone, Electronics {
 
     public abstract Map<String, List<String>> getAllowedOptions();
 
+    /**
+     * Checks if chosen configuration fits this product.
+     *
+     * @param configuration configuration chosen by customer
+     * @throws InvalidConfigurationException if configuration has wrong type or option is not allowed
+     */
     public abstract void validateConfiguration(ProductConfiguration configuration);
 
+    /**
+     * Checks if requested quantity is available in stock. Does not change stock.
+     *
+     * @param requestedQuantity quantity customer wants
+     * @throws ValidationException        if requested quantity is not positive
+     * @throws InsufficientStockException if requested quantity is bigger than available
+     */
     public void requireInStock(int requestedQuantity) {
         Validation.requirePositive(requestedQuantity, "Requested quantity");
         if (requestedQuantity > availableQuantity) {
@@ -50,6 +68,13 @@ public abstract sealed class Product permits Computer, Smartphone, Electronics {
         }
     }
 
+    /**
+     * Decreases stock by given quantity.
+     *
+     * @param quantity quantity to take from stock
+     * @throws ValidationException        if quantity is not positive
+     * @throws InsufficientStockException if quantity is bigger than available
+     */
     public void decreaseStock(int quantity) {
         requireInStock(quantity);
         availableQuantity -= quantity;
