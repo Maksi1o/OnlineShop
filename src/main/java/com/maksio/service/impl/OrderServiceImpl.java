@@ -36,7 +36,7 @@ public class OrderServiceImpl implements OrderService {
     private final Clock clock;
 
     @Override
-    public OrderDto placeOrder(Long customerId, DiscountCode discountCode) {
+    public synchronized OrderDto placeOrder(Long customerId, DiscountCode discountCode) {
         Customer customer = requireCustomer(customerId);
         Cart cart = requireNotEmptyCart(customerId);
         Map<Product, Integer> quantitiesByProduct = countQuantitiesByProduct(cart);

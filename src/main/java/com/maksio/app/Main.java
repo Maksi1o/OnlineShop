@@ -40,7 +40,7 @@ public class Main {
         new ShopCli(shopFacade, new ConsoleReader(new Scanner(System.in))).run();
     }
 
-    private static ShopFacade createShopFacade(CustomerRepository customerRepository) {
+    static ShopFacade createShopFacade(CustomerRepository customerRepository) {
         CartRepository cartRepository = new InMemoryCartRepository();
         OrderRepository orderRepository = new InMemoryOrderRepository();
         ProductRepository productRepository = new InMemoryProductRepository();
@@ -57,13 +57,13 @@ public class Main {
             new CustomerServiceImpl(customerRepository));
     }
 
-    private static void addCustomers(CustomerRepository customerRepository) {
+    static void addCustomers(CustomerRepository customerRepository) {
         customerRepository.save(new Customer(1L, "Jaro", "Jaro@gmail.com"));
         customerRepository.save(new Customer(2L, "Kazimierz", "Kazior@gmail.com"));
         customerRepository.save(new Customer(3L, "Waldemar", "Waldo@gmail.com"));
     }
 
-    private static void addProducts(ShopFacade shopFacade) {
+    static void addProducts(ShopFacade shopFacade) {
         shopFacade.addProduct(new CreateComputerRequest(
             "Gaming PC",
             new BigDecimal("3000"),

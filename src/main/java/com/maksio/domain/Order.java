@@ -51,7 +51,7 @@ public class Order {
         return subtotalPrice.subtract(discount);
     }
 
-    public void markProcessed() {
+    public synchronized void markProcessed() {
         if (this.status == OrderStatus.PROCESSED) {
             throw new OrderProcessingException(id, "is already processed");
         }

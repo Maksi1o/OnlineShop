@@ -69,6 +69,10 @@ public class ShopFacade {
         return orderProcessor.processOrder(orderId);
     }
 
+    public List<String> processOrders(List<Long> orderIds) {
+        return orderProcessor.processOrders(orderIds);
+    }
+
     public List<CustomerDto> getAllCustomers() {
         return customerService.getAllCustomers();
     }
