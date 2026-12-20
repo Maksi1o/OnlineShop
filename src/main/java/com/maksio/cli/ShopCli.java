@@ -66,7 +66,7 @@ public class ShopCli {
         IntStream.rangeClosed(1, customers.size())
             .mapToObj(number -> number + ". " + customers.get(number - 1).name())
             .forEach(System.out::println);
-        return customers.get(consoleReader.readIntRange("Who are you? ", 1, customers.size()) -1).id();
+        return customers.get(consoleReader.readIntRange("Who are you? ", 1, customers.size()) - 1).id();
     }
 
     private void printMenu() {
