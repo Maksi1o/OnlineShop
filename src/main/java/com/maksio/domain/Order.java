@@ -9,6 +9,10 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Placed order. Keeps snapshot of cart items, customer and prices at moment of ordering.
+ * Total price is calculated once, with discount applied.
+ */
 @Getter
 public class Order {
     private static final BigDecimal ZERO_TOTAL = new BigDecimal("0.00");
@@ -39,6 +43,11 @@ public class Order {
         this.id = Validation.requireNonNullValue(id, "Id");
     }
 
+    /**
+     * Marks order as processed. Synchronized, so order cannot be processed twice at same time.
+     *
+     * @throws OrderProcessingException if order is already processed
+     */
     public synchronized void markProcessed() {
         if (this.status == OrderStatus.PROCESSED) {
             throw new OrderProcessingException(id, "is already processed");

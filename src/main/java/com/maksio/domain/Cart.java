@@ -1,6 +1,9 @@
 package com.maksio.domain;
 
 import com.maksio.domain.configuration.ProductConfiguration;
+import com.maksio.exception.InsufficientStockException;
+import com.maksio.exception.InvalidConfigurationException;
+import com.maksio.exception.ValidationException;
 import com.maksio.validator.Validation;
 import lombok.Getter;
 
@@ -9,6 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Customer's cart. Checks configuration and stock when adding, but does not reserve stock.
+ */
 public class Cart {
     private static final BigDecimal EMPTY_CART_TOTAL = new BigDecimal("0.00");
 
@@ -20,6 +26,17 @@ public class Cart {
         this.customerId = Validation.requireNonNullValue(customerId, "Customer id");
     }
 
+    /**
+     * Adds product to cart.
+     * Same product with same configuration increases quantity of existing item.
+     *
+     * @param product       product to add
+     * @param configuration configuration chosen by customer
+     * @param quantity      number of items to add
+     * @throws ValidationException           if any argument is null or quantity is not positive
+     * @throws InvalidConfigurationException if configuration is not allowed for product
+     * @throws InsufficientStockException    if stock is too small for items in cart plus new ones
+     */
     public void addItem(Product product, ProductConfiguration configuration, int quantity) {
         Validation.requireNonNullValue(product, "Product");
         Validation.requireNonNullValue(product.getId(), "Product id");
