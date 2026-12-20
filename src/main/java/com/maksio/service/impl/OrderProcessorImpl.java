@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -55,6 +56,11 @@ public class OrderProcessorImpl implements OrderProcessor {
         } finally {
             executor.shutdown();
         }
+    }
+
+    @Override
+    public CompletableFuture<String> processOrderAsync(Long orderId) {
+        return CompletableFuture.supplyAsync(() -> processOrder(orderId));
     }
 
     private String getInvoice(Future<String> future) {

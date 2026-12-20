@@ -26,7 +26,7 @@ public class ThreadsDemo {
             .forEach(System.out::println);
     }
 
-    private static Long buyCharger(ShopFacade shopFacade, Long customerId) {
+    static Long buyCharger(ShopFacade shopFacade, Long customerId) {
         shopFacade.addToCart(customerId, new AddToCartRequest(CHARGER_ID, NoConfiguration.NONE, 1));
         return shopFacade.placeOrder(customerId, DiscountCode.NONE).id();
     }

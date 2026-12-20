@@ -16,6 +16,7 @@ import com.maksio.service.ProductService;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 @RequiredArgsConstructor
 public class ShopFacade {
@@ -73,7 +74,12 @@ public class ShopFacade {
         return orderProcessor.processOrders(orderIds);
     }
 
+    public CompletableFuture<String> processOrderAsync(Long orderId) {
+        return orderProcessor.processOrderAsync(orderId);
+    }
+
     public List<CustomerDto> getAllCustomers() {
         return customerService.getAllCustomers();
     }
+
 }
