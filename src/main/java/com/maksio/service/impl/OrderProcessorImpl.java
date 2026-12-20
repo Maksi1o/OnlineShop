@@ -9,6 +9,10 @@ import com.maksio.service.OrderProcessor;
 import com.maksio.validator.Validation;
 import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -22,6 +26,7 @@ import java.util.stream.IntStream;
 public class OrderProcessorImpl implements OrderProcessor {
     private static final DateTimeFormatter DATE_FORMAT =
         DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    private static final ZoneId INVOICE_ZONE = ZoneId.of("Europe/Warsaw");
     private static final String SUBTOTAL_LABEL = "Subtotal: ";
     private static final String DISCOUNT_LABEL = "Discount: ";
     private static final String INVOICE_LABEL = "INVOICE ";
@@ -88,9 +93,16 @@ public class OrderProcessorImpl implements OrderProcessor {
     }
 
     private void appendHeader(StringBuilder invoice, Order order) {
-        invoice.append(INVOICE_LABEL).append(INVOICE_NUMBER_PREFIX).append(order.getCreatedAt().getYear())
+        ZonedDateTime invoiceTime = toInvoiceTime(order.getCreatedAt());
+        invoice.append(INVOICE_LABEL).append(INVOICE_NUMBER_PREFIX).append(invoiceTime.getYear())
             .append("/").append(order.getId()).append(LINE_BREAK);
-        invoice.append(DATE_LABEL).append(order.getCreatedAt().format(DATE_FORMAT)).append(LINE_BREAK);
+        invoice.append(DATE_LABEL).append(invoiceTime.format(DATE_FORMAT)).append(LINE_BREAK);
+    }
+
+    private ZonedDateTime toInvoiceTime(LocalDateTime createdAt) {
+        return createdAt
+            .atZone(ZoneOffset.UTC)
+            .withZoneSameInstant(INVOICE_ZONE);
     }
 
     private void appendCustomer(StringBuilder invoice, Order order) {

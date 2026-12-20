@@ -52,7 +52,7 @@ public class Main {
                 cartRepository,
                 productRepository,
                 customerRepository,
-                Clock.systemDefaultZone()),
+                Clock.systemUTC()),
             new OrderProcessorImpl(orderRepository),
             new CustomerServiceImpl(customerRepository));
     }
