@@ -3,6 +3,7 @@ package com.maksio.app;
 import com.maksio.domain.DiscountCode;
 import com.maksio.domain.configuration.NoConfiguration;
 import com.maksio.dto.AddToCartRequest;
+import com.maksio.dto.CustomerDto;
 import com.maksio.facade.ShopFacade;
 import com.maksio.repository.CustomerRepository;
 import com.maksio.repository.InMemoryCustomerRepository;
@@ -17,7 +18,8 @@ public class ThreadsDemo {
         ShopFacade shopFacade = Main.createShopFacade(customerRepository);
         Main.addCustomers(customerRepository);
         Main.addProducts(shopFacade);
-        List<Long> orderIds = List.of(1L, 2L, 3L).stream()
+        List<Long> orderIds = shopFacade.getAllCustomers().stream()
+            .map(CustomerDto::id)
             .map(customerId -> buyCharger(shopFacade, customerId))
             .toList();
         shopFacade.processOrders(orderIds)

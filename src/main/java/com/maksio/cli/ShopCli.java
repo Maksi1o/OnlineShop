@@ -46,6 +46,7 @@ public class ShopCli {
         4. Remove from cart
         5. Place order
         0. Exit""";
+
     private final ShopFacade shopFacade;
     private final ConsoleReader consoleReader;
 
@@ -62,10 +63,10 @@ public class ShopCli {
 
     private Long chooseCustomer() {
         List<CustomerDto> customers = shopFacade.getAllCustomers();
-        customers.stream()
-            .map(customer -> customer.id() + ". " + customer.name())
+        IntStream.rangeClosed(1, customers.size())
+            .mapToObj(number -> number + ". " + customers.get(number - 1).name())
             .forEach(System.out::println);
-        return Long.valueOf(consoleReader.readIntRange("Who are you? ", 1, customers.size()));
+        return customers.get(consoleReader.readIntRange("Who are you? ", 1, customers.size()) - 1).id();
     }
 
     private void printMenu() {
@@ -169,4 +170,3 @@ public class ShopCli {
             + ", total price: " + cartItem.totalPrice();
     }
 }
-
