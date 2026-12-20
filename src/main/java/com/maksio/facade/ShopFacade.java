@@ -81,5 +81,4 @@ public class ShopFacade {
     public List<CustomerDto> getAllCustomers() {
         return customerService.getAllCustomers();
     }
-
 }
