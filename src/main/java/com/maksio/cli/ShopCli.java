@@ -46,6 +46,7 @@ public class ShopCli {
         4. Remove from cart
         5. Place order
         0. Exit""";
+
     private final ShopFacade shopFacade;
     private final ConsoleReader consoleReader;
 
@@ -169,4 +170,3 @@ public class ShopCli {
             + ", total price: " + cartItem.totalPrice();
     }
 }
-

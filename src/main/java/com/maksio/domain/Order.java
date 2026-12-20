@@ -39,6 +39,13 @@ public class Order {
         this.id = Validation.requireNonNullValue(id, "Id");
     }
 
+    public synchronized void markProcessed() {
+        if (this.status == OrderStatus.PROCESSED) {
+            throw new OrderProcessingException(id, "is already processed");
+        }
+        this.status = OrderStatus.PROCESSED;
+    }
+
     private static BigDecimal calculateSubtotalPrice(List<OrderItem> items) {
         return items.stream()
             .map(OrderItem::totalPrice)
@@ -49,12 +56,5 @@ public class Order {
         BigDecimal discount = subtotalPrice.multiply(discountCode.getPercent())
             .divide(HUNDRED, 2, RoundingMode.HALF_UP);
         return subtotalPrice.subtract(discount);
-    }
-
-    public synchronized void markProcessed() {
-        if (this.status == OrderStatus.PROCESSED) {
-            throw new OrderProcessingException(id, "is already processed");
-        }
-        this.status = OrderStatus.PROCESSED;
     }
 }

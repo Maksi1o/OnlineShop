@@ -55,7 +55,6 @@ public class OrderProcessorImpl implements OrderProcessor {
         } finally {
             executor.shutdown();
         }
-
     }
 
     private String getInvoice(Future<String> future) {
@@ -101,15 +100,15 @@ public class OrderProcessorImpl implements OrderProcessor {
             .forEach(line -> invoice.append(line).append(LINE_BREAK));
     }
 
-    private void appendTotal(StringBuilder invoice, Order order) {
-        invoice.append(TOTAL_LABEL).append(order.getTotalPrice());
-    }
-
     private void appendDiscount(StringBuilder invoice, Order order) {
         invoice.append(SUBTOTAL_LABEL).append(order.getSubtotalPrice()).append(LINE_BREAK);
         invoice.append(DISCOUNT_LABEL).append(order.getDiscountCode())
             .append(" (-").append(order.getDiscountCode().getPercent()).append("%)")
             .append(LINE_BREAK);
+    }
+
+    private void appendTotal(StringBuilder invoice, Order order) {
+        invoice.append(TOTAL_LABEL).append(order.getTotalPrice());
     }
 
     private String describeItem(OrderItem item) {

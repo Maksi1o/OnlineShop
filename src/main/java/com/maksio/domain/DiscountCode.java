@@ -25,4 +25,3 @@ public enum DiscountCode {
             .orElseThrow(() -> new InvalidDiscountCodeException(code));
     }
 }
-
