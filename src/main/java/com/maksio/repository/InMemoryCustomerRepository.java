@@ -6,14 +6,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class InMemoryCustomerRepository implements CustomerRepository {
     private final Map<Long, Customer> customers = new TreeMap<>();
+    private final AtomicLong idCounter = new AtomicLong();
 
     @Override
     public Customer save(Customer customer) {
-        customers.put(customer.id(), customer);
-        return customer;
+        long id = idCounter.incrementAndGet();
+        Customer savedCustomer = customer.withId(id);
+        customers.put(id, savedCustomer);
+        return savedCustomer;
     }
 
     @Override

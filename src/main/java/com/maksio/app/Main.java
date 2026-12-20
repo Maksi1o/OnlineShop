@@ -58,9 +58,9 @@ public class Main {
     }
 
     static void addCustomers(CustomerRepository customerRepository) {
-        customerRepository.save(new Customer(1L, "Jaro", "Jaro@gmail.com"));
-        customerRepository.save(new Customer(2L, "Kazimierz", "Kazior@gmail.com"));
-        customerRepository.save(new Customer(3L, "Waldemar", "Waldo@gmail.com"));
+        customerRepository.save(new Customer(null, "Jaro", "Jaro@gmail.com"));
+        customerRepository.save(new Customer(null, "Kazimierz", "Kazior@gmail.com"));
+        customerRepository.save(new Customer(null, "Waldemar", "Waldo@gmail.com"));
     }
 
     static void addProducts(ShopFacade shopFacade) {
