@@ -12,7 +12,7 @@ public class ConsoleReader {
         while (true) {
             System.out.print(prompt);
             try {
-                return Integer.parseInt(scanner.nextLine());
+                return Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid format.");
             }
@@ -31,6 +31,6 @@ public class ConsoleReader {
 
     public String readLine(String prompt) {
         System.out.print(prompt);
-        return scanner.nextLine();
+        return scanner.nextLine().trim();
     }
 }

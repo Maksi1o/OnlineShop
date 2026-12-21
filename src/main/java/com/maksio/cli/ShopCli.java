@@ -159,8 +159,7 @@ public class ShopCli {
     private void placeOrder(Long customerId) {
         String code = consoleReader.readLine("Discount code (Enter = none): ");
         OrderDto order = shopFacade.placeOrder(customerId, DiscountCode.fromCode(code));
-        Long id = order.id();
-        System.out.println(shopFacade.processOrder(id));
+        System.out.println(shopFacade.processOrder(order.id()));
     }
 
     private String describeItem(CartItemDto cartItem) {

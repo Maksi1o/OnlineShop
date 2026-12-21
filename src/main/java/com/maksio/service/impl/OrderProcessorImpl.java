@@ -50,6 +50,7 @@ public class OrderProcessorImpl implements OrderProcessor {
 
     @Override
     public List<String> processOrders(List<Long> orderIds) {
+        Validation.requireNonNullValue(orderIds, "Order Ids");
         ExecutorService executor = Executors.newFixedThreadPool(THREAD_COUNT);
         try {
             List<Future<String>> futures = orderIds.stream()
@@ -130,6 +131,7 @@ public class OrderProcessorImpl implements OrderProcessor {
     }
 
     private String describeItem(OrderItem item) {
-        return item.productName() + " x" + item.quantity() + " = " + item.totalPrice();
+        return item.productName() + " (" + item.configuration().describe()
+            + ") x" + item.quantity() + " = " + item.totalPrice();
     }
 }

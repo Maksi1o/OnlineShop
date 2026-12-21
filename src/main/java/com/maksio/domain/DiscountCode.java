@@ -22,11 +22,11 @@ public enum DiscountCode {
      * Finds discount code by text typed by customer, ignoring letter case.
      *
      * @param code text typed by customer
-     * @return matching discount code, NONE if text is blank
+     * @return matching discount code, NONE if text is null or blank
      * @throws InvalidDiscountCodeException if there is no such code
      */
     public static DiscountCode fromCode(String code) {
-        if (code.isBlank()) {
+        if (code == null || code.isBlank()) {
             return NONE;
         }
         return Arrays.stream(values())
