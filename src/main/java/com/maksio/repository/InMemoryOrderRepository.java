@@ -12,7 +12,7 @@ public class InMemoryOrderRepository implements OrderRepository {
     private long idCounter = 1L;
 
     @Override
-    public Order save(Order order) {
+    public synchronized Order save(Order order) {
         order.assignId(idCounter);
         orders.add(order);
         idCounter++;
@@ -20,14 +20,14 @@ public class InMemoryOrderRepository implements OrderRepository {
     }
 
     @Override
-    public Optional<Order> findById(Long id) {
+    public synchronized Optional<Order> findById(Long id) {
         return orders.stream()
             .filter(order -> Objects.equals(order.getId(), id))
             .findFirst();
     }
 
     @Override
-    public List<Order> findAll() {
+    public synchronized List<Order> findAll() {
         return List.copyOf(orders);
     }
 }

@@ -25,7 +25,7 @@ public class Order {
     private final BigDecimal totalPrice;
     private final LocalDateTime createdAt;
     private Long id;
-    private OrderStatus status = OrderStatus.NEW;
+    private volatile OrderStatus status = OrderStatus.NEW;
 
     public Order(Customer customer, List<OrderItem> items, LocalDateTime createdAt, DiscountCode discountCode) {
         this.customer = Validation.requireNonNullValue(customer, "Customer");

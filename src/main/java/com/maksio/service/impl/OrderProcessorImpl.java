@@ -50,7 +50,7 @@ public class OrderProcessorImpl implements OrderProcessor {
 
     @Override
     public List<String> processOrders(List<Long> orderIds) {
-        Validation.requireNonNullValue(orderIds, "Order Ids");
+        Validation.requireNonNullValue(orderIds, "Order ids");
         ExecutorService executor = Executors.newFixedThreadPool(THREAD_COUNT);
         try {
             List<Future<String>> futures = orderIds.stream()

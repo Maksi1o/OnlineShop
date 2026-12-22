@@ -23,6 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -44,7 +45,8 @@ public class OrderServiceImpl implements OrderService {
         List<OrderItem> orderItems = cart.getItems().stream()
             .map(OrderItem::from)
             .toList();
-        Order order = orderRepository.save(new Order(customer, orderItems, LocalDateTime.now(clock), discountCode));
+        Order order = orderRepository.save(new Order(customer, orderItems, LocalDateTime.now(
+            clock.withZone(ZoneOffset.UTC)), discountCode));
         quantitiesByProduct.forEach(Product::decreaseStock);
         cart.clear();
         cartRepository.save(cart);
