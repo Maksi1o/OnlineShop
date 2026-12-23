@@ -25,6 +25,8 @@ public record SmartphoneConfiguration(Color color, Battery battery, Set<Accessor
 
     @Override
     public String describe() {
-        return color + " / " + battery + " / " + accessories;
+        return color + " / " + battery + " / " + accessories.stream()
+            .sorted()
+            .toList();
     }
 }

@@ -21,8 +21,11 @@ public final class OrderMapper {
             order.getItems().stream()
                 .map(OrderMapper::toItemDto)
                 .toList(),
+            order.getSubtotalPrice(),
+            order.getDiscountCode(),
             order.getTotalPrice(),
-            order.getCreatedAt()
+            order.getCreatedAt(),
+            order.getStatus()
         );
     }
 

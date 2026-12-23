@@ -43,7 +43,7 @@ public class ShopFacade {
      *
      * @param request data of product to create
      * @return added product with assigned id
-     * @throws ValidationException if the request is null or product data is invalid
+     * @throws ValidationException if request is null or product data is invalid
      */
     public ProductDto addProduct(CreateProductRequest request) {
         return productService.addProduct(request);
@@ -178,7 +178,7 @@ public class ShopFacade {
     /**
      * Processes multiple orders concurrently.
      * If any order fails, exception is thrown and no invoices are returned,
-     * but orders processed before failure stay processed.
+     *  but other orders may still be processed.
      *
      * @param orderIds ids of orders to process
      * @return invoices in same order as given ids
