@@ -26,7 +26,7 @@ public interface OrderProcessor {
     /**
      * Processes multiple orders concurrently.
      * If any order fails, exception is thrown and no invoices are returned,
-     * but orders processed before failure stay processed.
+     * but other orders may still be processed.
      *
      * @param orderIds ids of orders to process
      * @return invoices in same order as given ids
